@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: elkfafy
+      POSTGRES_PASSWORD: elkfafy
+      PGDATA: /data
+    volumes:
+      - postgres_db:/data
+    ports:
+      - "5432:5432"
+    networks:
+      - microservice_internal
+  
+  pgadmin:
+    image: elestio/pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ahmed@elkfafy.online
+      PGADMIN_DEFAULT_PASSWORD: ahmed2000
+    ports:
+      - 127.0.0.1:8080:80
+    networks:
+      - microservice_internal
+
+  mongo:
+    image: mongo
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: elkfafy
+      MONGO_INITDB_ROOT_PASSWORD: elkfafy
+  
+  mongo-express:
+    image: mongo-express
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://elkfafy:elkfafy@mongo:27017/
+      ME_CONFIG_BASICAUTH_ENABLED: true
+      ME_CONFIG_BASICAUTH_USERNAME: elkfafy
+      ME_CONFIG_BASICAUTH_PASSWORD: elkfafy
+
+  maildev:
+    image: maildev/maildev
+    ports:
+      - "1025:1025"
+      - "1080:1080"
+  rabbitmq:
+    image: rabbitmq:4.1.5-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: elkfafy
+      RABBITMQ_DEFAULT_PASS: elkfafy
+    ports:
+      - "5672:8080"
+      - "15672:15672"
+
+networks:
+  microservice_internal:
+    driver: bridge
+volumes:
+  postgres_db:
+  mongo_db:
+  pgadmin:
